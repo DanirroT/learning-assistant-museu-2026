@@ -116,15 +116,31 @@ def tutorial():
         flush()
         sections = group_tutorial_sections(sections)
         if stem.startswith('aviso_') and sections:
+            titles = {
+                '1': 'Abertura do concurso',
+                '2': 'Tipo de concurso e condições do posto',
+                '3': 'Funções, remuneração e admissão',
+                '4': 'Requisitos gerais e habilitações',
+                '5': 'Experiência, elegibilidade e prazo',
+                '6': 'Como apresentar a candidatura',
+                '7': 'Comprovativos e exclusão de candidaturas',
+                '8': 'Métodos de seleção e prova de conhecimentos',
+                '9': 'Formato da prova e avaliações',
+                '10': 'Entrevista, exclusão e notificações',
+                '11': 'Aplicação e valoração dos métodos',
+                '12': 'Classificação final e atas',
+                '13': 'Desempates e publicação de resultados',
+                '14': 'Igualdade de oportunidades e composição do júri',
+            }
+            for section in sections:
+                section['title'] = titles.get(section['id'].rsplit(':', 1)[-1], section['title'])
             first = sections[0]
-            first['title'] = 'Abertura do concurso'
             first['text'] = re.sub(r'\bN úcleo\b', 'Núcleo', first['text'])
             first['text'] = first['text'].removeprefix('Aviso\n\n')
             first['text'] = first['text'].replace(' Nos termos do disposto', '\n\nNos termos do disposto', 1)
             opening, marker, continuation = first['text'].partition(' 1 - Tipo de concurso:')
             if marker and len(sections) > 1:
                 first['text'] = opening
-                sections[1]['title'] = 'Tipo de concurso e condições do posto'
                 sections[1]['text'] = (marker.strip() + continuation + ' ' + sections[1]['text']).strip()
             first['question'] = {
                 'prompt': 'Que posto de trabalho e tipo de contrato estão previstos no aviso?',
