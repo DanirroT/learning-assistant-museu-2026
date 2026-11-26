@@ -1,0 +1,7 @@
+/.local-tts/
+/.local-portal/
+/.local-python/
+__pycache__/
+*.py[cod]
+/.venv/
+/.env

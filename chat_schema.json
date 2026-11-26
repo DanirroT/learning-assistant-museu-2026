@@ -1,0 +1,1 @@
+{"type":"object","properties":{"messages":{"type":"array","items":{"type":"object","properties":{"persona":{"type":"string","enum":["professor","chefe","colega"]},"text":{"type":"string"}},"required":["persona","text"],"additionalProperties":false}}},"required":["messages"],"additionalProperties":false}
